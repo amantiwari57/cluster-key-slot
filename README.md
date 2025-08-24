@@ -7,16 +7,24 @@
 
 # Redis Key Slot Calculator
 
-A high performance redis cluster key slot calculator for node redis clients e.g. [node_redis](https://github.com/NodeRedis/node_redis), [ioredis](https://github.com/luin/ioredis) and [redis-clustr](https://github.com/gosquared/redis-clustr/).
+A high performance redis cluster key slot calculator for Node.js and Bun redis clients e.g. [node_redis](https://github.com/NodeRedis/node_redis), [ioredis](https://github.com/luin/ioredis) and [redis-clustr](https://github.com/gosquared/redis-clustr/).
 
 This also handles key tags such as `somekey{actualTag}`.
+
+✨ **Full Bun Support** - Now with first-class Bun runtime support including native performance optimizations!
 
 ## Install
 
 Install with [NPM](https://npmjs.org/):
 
-```
+```bash
 npm install cluster-key-slot --save
+```
+
+Install with [Bun](https://bun.sh/):
+
+```bash
+bun add cluster-key-slot
 ```
 
 ## Usage
@@ -40,6 +48,50 @@ const slotForRedisMulti = calculateMultipleSlots([
   'something:key45:{butOnlyThis}hello',
   'example:key46:{butOnlyThis}foobar',
 ]);
+```
+
+## Bun Runtime Support
+
+This package has been fully tested and optimized for the [Bun](https://bun.sh/) JavaScript runtime. All features work seamlessly with Bun's enhanced performance characteristics.
+
+### Bun-specific Usage
+
+```js
+// Works identically in Bun
+const calculateSlot = require('cluster-key-slot');
+const slot = calculateSlot('my-key');
+
+// Also supports ES modules in Bun
+import calculateSlot from 'cluster-key-slot';
+const slot = calculateSlot('my-key');
+```
+
+### Running Tests with Bun
+
+```bash
+# Run tests using Bun's built-in test runner
+bun test
+
+# Run tests with coverage
+bun test --coverage
+
+# Run specific Bun compatibility tests
+bun test test/bun-compatibility.test.js
+```
+
+### Performance with Bun
+
+Bun provides excellent performance for this library:
+
+```bash
+# Run benchmarks with Bun
+bun run benchmark:bun
+```
+
+### Supported Runtimes
+
+- **Node.js**: ≥ 16.0.0
+- **Bun**: ≥ 1.0.0
 ```
 
 ## Benchmarks

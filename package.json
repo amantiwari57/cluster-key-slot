@@ -1,15 +1,27 @@
 {
   "name": "cluster-key-slot",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Generates CRC hashes for strings - for use by node redis clients to determine key slots.",
   "main": "lib/index.js",
   "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./lib/index.js",
+      "import": "./lib/index.js",
+      "types": "./index.d.ts"
+    }
+  },
   "scripts": {
     "benchmark": "node ./benchmark",
-    "posttest": "eslint ./lib && npm run coveralls",
-    "coveralls": "cat ./coverage/lcov.info | coveralls",
-    "test": "node ./node_modules/istanbul/lib/cli.js cover --preserve-comments ./node_modules/mocha/bin/_mocha -- -R spec",
-    "coverage:check": "node ./node_modules/istanbul/lib/cli.js check-coverage --branch 100 --statement 100"
+    "benchmark:bun": "bun ./benchmark",
+    "test": "mocha test/hash.spec.js",
+    "test:bun": "bun test test/hash.spec.js",
+    "test:coverage": "c8 mocha test/hash.spec.js",
+    "test:coverage:bun": "bun test --coverage test/hash.spec.js",
+    "lint": "eslint ./lib",
+    "lint:fix": "eslint ./lib --fix",
+    "test:all": "npm run test && npm run test:bun && npm run lint",
+    "prepublishOnly": "npm run test:all"
   },
   "repository": {
     "type": "git",
@@ -23,21 +35,25 @@
     "calc",
     "javascript",
     "node",
+    "bun",
     "node_redis",
     "ioredis"
   ],
   "engines": {
-    "node": ">=0.10.0"
+    "node": ">=16.0.0",
+    "bun": ">=1.0.0"
   },
   "devDependencies": {
-    "benchmark": "^2.1.0",
-    "codeclimate-test-reporter": "^0.3.1",
-    "coveralls": "^2.11.9",
-    "eslint": "^3.5.0",
-    "eslint-config-airbnb-base": "^7.1.0",
-    "eslint-plugin-import": "^1.8.0",
-    "istanbul": "^0.4.0",
-    "mocha": "^3.0.2"
+    "@eslint/js": "^9.34.0",
+    "benchmark": "^2.1.4",
+    "c8": "^10.1.2",
+    "eslint": "^9.15.0",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-n": "^17.12.0",
+    "eslint-plugin-promise": "^7.1.0",
+    "globals": "^16.3.0",
+    "mocha": "^10.8.2"
   },
   "author": {
     "name": "Mike Diarmid",
